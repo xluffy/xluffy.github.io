@@ -118,9 +118,9 @@ img.emoji {
   border-top: 1px solid var(--border-color);
 }
 
-/* ===== Series page (shortcodes series-list, series, series-item) ===== */
+/* ===== Review page (shortcodes review-list, review-group, review-item) ===== */
 
-/* Filter bar: one button per group. JS removes the hidden attribute. */
+/* Filter bars: kind tabs, and one button per group. JS removes the hidden attribute. */
 .sv-filter {
   display: flex;
   flex-wrap: wrap;
@@ -128,9 +128,67 @@ img.emoji {
   margin: 10px 0 20px;
 }
 
+/* Kind tabs: plain text with a line under the selected tab */
+.sv-filter--kind {
+  gap: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sv-filter--kind + .sv-filter--group {
+  margin-top: -6px;
+}
+
+.post-content .sv-filter--kind .sv-filter__btn {
+  margin-bottom: -1px;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--color-secondary);
+}
+
+.post-content .sv-filter--kind .sv-filter__btn:hover {
+  background: none;
+  color: var(--color);
+}
+
+.post-content .sv-filter--kind .sv-filter__btn[aria-pressed="true"] {
+  border-bottom-color: var(--color);
+  background: none;
+  color: var(--color);
+}
+
 .sv-filter[hidden],
-.sv[hidden] {
+.post-content .sv-filter__btn[hidden],
+.sv[hidden],
+.sv-intro[hidden] {
   display: none;
+}
+
+/* Text above the list for one kind ({{< review-intro >}}): a card with a strong left edge, apart from the list */
+.post-content .sv-intro {
+  margin: 4px 0 28px;
+  padding: 16px 20px;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--color);
+  border-radius: 8px;
+  background: var(--header);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.post-content .sv-intro strong {
+  font-size: 1.05rem;
+}
+
+.post-content .sv-intro > :first-child {
+  margin-top: 0;
+}
+
+.post-content .sv-intro > :last-child {
+  margin-bottom: 0;
 }
 
 .post-content .sv-filter__btn {
@@ -197,6 +255,15 @@ img.emoji {
 
 .sv__thumb:hover img {
   transform: scale(1.04);
+}
+
+/* Book rows: a narrow column with a vertical cover (2:3), like a book */
+.sv--books {
+  grid-template-columns: 100px minmax(0, 1fr);
+}
+
+.sv--books .sv__thumb {
+  aspect-ratio: 2 / 3;
 }
 
 /* Play button over trailer thumbnails */
@@ -295,6 +362,18 @@ img.emoji {
   line-height: 1.6;
 }
 
+.post-content .sv__review > :first-child {
+  margin-top: 0;
+}
+
+.post-content .sv__review > :last-child {
+  margin-bottom: 0;
+}
+
+.post-content .sv__review ul {
+  padding-left: 1.2em;
+}
+
 /* Phones: small thumbnail next to the name, review under both */
 @media (max-width: 683.98px) {
   /* One line of filter buttons that scrolls sideways */
@@ -323,6 +402,10 @@ img.emoji {
       "review review";
     gap: 10px 12px;
     padding: 14px 0;
+  }
+
+  .sv--books {
+    grid-template-columns: 72px minmax(0, 1fr);
   }
 
   .post-content .sv__title {
@@ -788,4 +871,10 @@ img.emoji {
   .post-nav__item--older {
     grid-column: 1;
   }
+}
+
+/* Text selection color in posts */
+.post ::selection {
+  background: #ffb000;
+  color: #000;
 }
