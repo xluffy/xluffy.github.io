@@ -647,22 +647,6 @@
       "url": "/tags/database/"
     },
     {
-      "id": "24-11-2026-backup-iphone-on-terminal-without-itunes",
-      "title": "24/11/2026 - backup iPhone on terminal without iTunes",
-      "type": "post",
-      "url": "/til/24-11-2026-backup-iphone-on-terminal-without-itunes/"
-    },
-    {
-      "id": "backup",
-      "type": "tag",
-      "url": "/tags/backup/"
-    },
-    {
-      "id": "iphone",
-      "type": "tag",
-      "url": "/tags/iphone/"
-    },
-    {
       "id": "chien-luoc-toi-uu-chi-phi-giao-duc",
       "title": "Chiến lược đầu tư và tối ưu chi phí giáo dục",
       "type": "post",
@@ -1237,14 +1221,6 @@
     {
       "source": "14-08-2026-sqlite-wal-reset-bug",
       "target": "database"
-    },
-    {
-      "source": "24-11-2026-backup-iphone-on-terminal-without-itunes",
-      "target": "backup"
-    },
-    {
-      "source": "24-11-2026-backup-iphone-on-terminal-without-itunes",
-      "target": "iphone"
     },
     {
       "source": "chien-luoc-toi-uu-chi-phi-giao-duc",
